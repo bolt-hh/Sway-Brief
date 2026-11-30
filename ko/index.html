@@ -354,12 +354,12 @@ function setLang(l){
   document.getElementById('b-en').className=(l==='en')?'on':'';
   document.getElementById('b-ko').className=(l==='ko')?'on':'';
 }
-/* The Product Guide is gated. Locked by default: the tab shows a
-   padlock and opens the locked panel. Onboarded creators get a link ending
-   #guide-onboarded, which opens the real guide. Front-end only, deliberately: the guide
-   ships in this file. The unlocked hash is written back on every tab change, so it
-   survives the language switch (altHref carries location.hash) and a refresh. */
-var UNLOCK='onboarded', OPEN=(location.hash==='#guide-'+UNLOCK);
+/* The Product Guide gate is retired (November 30th, 2026): OPEN is
+   fixed true, so the plain link opens the guide and the padlock never shows. Old
+   #guide-onboarded links still land on the guide (any #guide... hash opens it). To
+   re-gate, set OPEN back to (location.hash==='#guide-'+UNLOCK) and restore the hash
+   write-back below. */
+var UNLOCK='onboarded', OPEN=true;
 function setTab(t){
   var g=(t==='guide'&&OPEN), l=(t==='guide'&&!OPEN);
   document.getElementById('v-about').className='view'+(t==='about'?'':' hide');
@@ -367,7 +367,7 @@ function setTab(t){
   document.getElementById('v-locked').className='view'+(l?'':' hide');
   document.getElementById('t-about').className=(t==='about')?'on':'';
   document.getElementById('t-guide').className=(t==='guide'?'on':'')+(OPEN?'':' gated');
-  if(history.replaceState){history.replaceState(null,'',t==='guide'?(OPEN?'#guide-'+UNLOCK:'#guide'):'#')}
+  if(history.replaceState){history.replaceState(null,'',t==='guide'?'#guide':'#')}
   window.scrollTo(0,0);reveal();
 }
 function setSide(s){
